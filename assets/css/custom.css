@@ -1,0 +1,68 @@
+/* Small additions to Tailwind for AYY Engineering Services */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Offset in-page anchors for the sticky header */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Hero background: plain CSS gradient, no imagery */
+.hero {
+  background-image:
+    radial-gradient(ellipse 80% 70% at 85% 0%, rgba(31, 58, 95, 0.95) 0%, rgba(31, 58, 95, 0) 70%),
+    linear-gradient(160deg, #14202E 0%, #182b42 60%, #14202E 100%);
+}
+
+/* Legal dialogs */
+dialog.legal-modal {
+  max-height: calc(100vh - 2rem);
+}
+
+dialog.legal-modal::backdrop {
+  background: rgba(20, 32, 46, 0.7);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.legal-body h3 {
+  font-family: Barlow, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: #1F3A5F;
+  margin-top: 1.5rem;
+}
+
+.legal-body a {
+  color: #1F3A5F;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-body a:focus-visible {
+  outline: 2px solid #E08A1E;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
